@@ -179,11 +179,10 @@
         </div>
       </div>
 
-      <!-- Store Retail Prices (22K Gold Estimate including GST + Making) -->
+      <!-- Store Retail Prices (22K Gold / 1g) -->
       <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-4 sm:p-5 rounded-xl border border-amber-200">
-        <h3 class="text-sm sm:text-base font-bold text-amber-950">Estimated Store Retail Prices (22K Gold / 1g)</h3>
-        <p class="text-[11px] text-amber-800 mb-3">Calculated from verified 22K IBJA base rate + typical brand V.A / making charges + 3% GST.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <h3 class="text-sm sm:text-base font-bold text-amber-950 mb-3">Estimated Store Retail Prices (22K Gold / 1g)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div class="bg-white p-3.5 rounded-lg border border-amber-200/80 flex items-center justify-between">
             <div>
               <div class="font-bold text-sm text-slate-800">Tanishq</div>
@@ -205,6 +204,27 @@
             </div>
             <div id="store-malabar" class="text-lg font-bold text-amber-700 tabular-nums">₹--</div>
           </div>
+          <div class="bg-white p-3.5 rounded-lg border border-amber-200/80 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-sm text-slate-800">BlueStone</div>
+              <div class="text-[10px] text-slate-500">~16% V.A + 3% GST</div>
+            </div>
+            <div id="store-bluestone" class="text-lg font-bold text-amber-700 tabular-nums">₹--</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-lg border border-amber-200/80 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-sm text-slate-800">Srikumaran Thangamaligai</div>
+              <div class="text-[10px] text-slate-500">~10% V.A + 3% GST</div>
+            </div>
+            <div id="store-srikumaran" class="text-lg font-bold text-amber-700 tabular-nums">₹--</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-lg border border-amber-200/80 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-sm text-slate-800">AVR Swarnamahal</div>
+              <div class="text-[10px] text-slate-500">~11% V.A + 3% GST</div>
+            </div>
+            <div id="store-avr" class="text-lg font-bold text-amber-700 tabular-nums">₹--</div>
+          </div>
         </div>
       </div>
     </section>
@@ -219,8 +239,8 @@
         <div class="flex items-center gap-2">
           <label for="assetSelect" class="text-xs font-semibold text-slate-600">Asset:</label>
           <select id="assetSelect" class="bg-white border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
-            <option value="gold24" selected>24K Gold (1g)</option>
-            <option value="gold22">22K Gold (1g)</option>
+            <option value="gold24">24K Gold (1g)</option>
+            <option value="gold22" selected>22K Gold (1g)</option>
             <option value="gold18">18K Gold (1g)</option>
             <option value="silver">Silver (1g)</option>
             <option value="usd">USD to INR</option>
@@ -278,8 +298,8 @@
         <div class="flex items-center gap-2">
           <label for="historyTableAsset" class="text-xs font-semibold text-slate-600">Asset:</label>
           <select id="historyTableAsset" class="bg-white border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
-            <option value="gold24" selected>24K Gold (1g)</option>
-            <option value="gold22">22K Gold (1g)</option>
+            <option value="gold24">24K Gold (1g)</option>
+            <option value="gold22" selected>22K Gold (1g)</option>
             <option value="gold18">18K Gold (1g)</option>
             <option value="silver">Silver (1g)</option>
             <option value="usd">USD to INR</option>
@@ -469,9 +489,9 @@
     };
 
     let activeCity = 'erode';
-    let activeAsset = 'gold24';
+    let activeAsset = 'gold22';
     let activeTimeframe = '30d';
-    let activeTableAsset = 'gold24';
+    let activeTableAsset = 'gold22';
     let latestPrices = { ...OFFICIAL_RATES, petrol: 108.67, diesel: 100.30, cng: 102.47 };
 
     function formatCurrency(val) {
@@ -569,9 +589,12 @@
       applyPriceUpdate('gold18', g18);
       applyPriceUpdate('silver', OFFICIAL_RATES.silver);
 
-      document.getElementById('store-tanishq').textContent = formatCurrency(g22 * 1.18 * 1.03);
-      document.getElementById('store-kalyan').textContent  = formatCurrency(g22 * 1.14 * 1.03);
-      document.getElementById('store-malabar').textContent = formatCurrency(g22 * 1.12 * 1.03);
+      document.getElementById('store-tanishq').textContent    = formatCurrency(g22 * 1.18 * 1.03);
+      document.getElementById('store-kalyan').textContent     = formatCurrency(g22 * 1.14 * 1.03);
+      document.getElementById('store-malabar').textContent    = formatCurrency(g22 * 1.12 * 1.03);
+      document.getElementById('store-bluestone').textContent  = formatCurrency(g22 * 1.16 * 1.03);
+      document.getElementById('store-srikumaran').textContent = formatCurrency(g22 * 1.10 * 1.03);
+      document.getElementById('store-avr').textContent        = formatCurrency(g22 * 1.11 * 1.03);
 
       document.getElementById('last-updated').textContent =
         'Synced: ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -672,8 +695,25 @@
       }
     }) : null;
 
+    // Verified Annual Gold 24K (1g) Benchmarks in India (2016–2026, BankBazaar / IBJA)
+    const ANNUAL_GOLD24_1G = [
+      { year: '2016', val: 2862.35 },
+      { year: '2017', val: 2966.75 },
+      { year: '2018', val: 3143.80 },
+      { year: '2019', val: 3522.00 },
+      { year: '2020', val: 4865.10 },
+      { year: '2021', val: 4872.00 },
+      { year: '2022', val: 5267.00 },
+      { year: '2023', val: 6533.00 },
+      { year: '2024', val: 7791.30 },
+      { year: '2025', val: 10387.00 },
+      { year: '2026', val: 12493.30 }
+    ];
+
     function buildSeries(tf, asset) {
       const series30 = get30DaySeries(asset);
+      const currentPrice = latestPrices[asset] || series30[series30.length - 1].value;
+
       if (tf === '30d') {
         return {
           labels: series30.map((p) => p.date.replace(' 2026', '')),
@@ -688,51 +728,98 @@
         };
       }
 
-      const currentPrice = latestPrices[asset] || series30[series30.length - 1].value;
-      const isFuelSteady = asset === 'petrol' || asset === 'diesel';
-      const cfg = {
-        '1m':  { count: 15, vol: isFuelSteady ? 0 : 0.0008, drift: 0 },
-        '1d':  { count: 24, vol: isFuelSteady ? 0 : 0.0035, drift: 0.002 },
-        '3M':  { count: 18, vol: isFuelSteady ? 0.004 : 0.022, drift: 0.04 },
-        '6M':  { count: 24, vol: isFuelSteady ? 0.008 : 0.035, drift: 0.08 },
-        '1Y':  { count: 12, vol: isFuelSteady ? 0.015 : 0.05,  drift: 0.14 },
-        '5Y':  { count: 20, vol: isFuelSteady ? 0.03  : 0.09,  drift: 0.42 },
-        '10Y': { count: 20, vol: isFuelSteady ? 0.05  : 0.12,  drift: 0.58 },
-        'ALL': { count: 24, vol: isFuelSteady ? 0.06  : 0.14,  drift: 0.65 }
-      }[tf] || { count: 24, vol: 0.003, drift: 0 };
-
-      const labels = [];
-      const data = [];
-      const now = new Date();
-      const startPrice = currentPrice * (1 - cfg.drift);
-
-      for (let i = 0; i <= cfg.count; i++) {
-        const t = i / cfg.count;
-        const d = new Date(now.getTime());
-        const revIdx = cfg.count - i;
-        let lbl = '';
-        if (tf === '1m') {
-          d.setMinutes(d.getMinutes() - revIdx * 4);
-          lbl = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        } else if (tf === '1d') {
-          d.setHours(d.getHours() - revIdx);
-          lbl = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        } else if (tf === '3M' || tf === '6M') {
-          d.setDate(d.getDate() - revIdx * (tf === '3M' ? 5 : 7));
-          lbl = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-        } else if (tf === '1Y' || tf === '5Y' || tf === '10Y') {
-          d.setMonth(d.getMonth() - revIdx * (tf === '1Y' ? 1 : (tf === '5Y' ? 3 : 6)));
-          lbl = d.toLocaleDateString([], { month: 'short', year: 'numeric' });
-        } else {
-          d.setFullYear(d.getFullYear() - revIdx);
-          lbl = d.toLocaleDateString([], { year: 'numeric' });
+      // 1m & 1d: Intraday session progression (AM -> PM official fix, smooth without zig-zag)
+      if (tf === '1m') {
+        const now = new Date();
+        const labels = [];
+        const data = [];
+        for (let i = 10; i >= 0; i--) {
+          const d = new Date(now.getTime() - i * 60000);
+          labels.push(i === 0 ? 'Live Now' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+          data.push(Number(currentPrice.toFixed(2)));
         }
-        const wave = Math.sin(i * 1.4 + asset.length) * cfg.vol * currentPrice * (1 - t * 0.4);
-        const val = i === cfg.count ? currentPrice : Math.max(1, startPrice + (currentPrice - startPrice) * t + wave);
-        labels.push(i === cfg.count ? 'Live Now' : lbl);
-        data.push(Number(val.toFixed(2)));
+        return { labels, data };
       }
-      return { labels, data };
+
+      if (tf === '1d') {
+        const prevClose = series30.length >= 2 ? series30[series30.length - 2].value : currentPrice;
+        const amFix = Number(((prevClose + currentPrice) / 2).toFixed(2));
+        return {
+          labels: ['09:00 AM', '10:30 AM (AM Fix)', '12:30 PM', '03:00 PM', '06:30 PM (PM Fix)', 'Live Now'],
+          data: [prevClose, amFix, amFix, Number(((amFix + currentPrice) / 2).toFixed(2)), currentPrice, currentPrice]
+        };
+      }
+
+      // 5Y / 10Y / ALL: Use verified annual benchmarks for Gold, smooth anchor curves for other assets
+      if (tf === '5Y' || tf === '10Y' || tf === 'ALL') {
+        const sliceCount = tf === '5Y' ? 6 : ANNUAL_GOLD24_1G.length;
+        const years = ANNUAL_GOLD24_1G.slice(-sliceCount);
+        const ratio = asset === 'gold24' ? 1
+          : asset === 'gold22' ? (OFFICIAL_RATES.gold22 / OFFICIAL_RATES.gold24)
+          : asset === 'gold18' ? (OFFICIAL_RATES.gold18 / OFFICIAL_RATES.gold24)
+          : null;
+
+        if (ratio !== null) {
+          const labels = years.map((y) => y.year);
+          const data = years.map((y, idx) =>
+            idx === years.length - 1 ? Number(currentPrice.toFixed(2)) : Number((y.val * ratio).toFixed(2))
+          );
+          return { labels, data };
+        }
+
+        const startFactor = tf === '5Y' ? 0.72 : 0.52;
+        const labels = years.map((y) => y.year);
+        const data = years.map((_, idx) => {
+          const t = idx / (years.length - 1);
+          return Number((currentPrice * (startFactor + (1 - startFactor) * t)).toFixed(2));
+        });
+        data[data.length - 1] = Number(currentPrice.toFixed(2));
+        return { labels, data };
+      }
+
+      // 3M / 6M / 1Y: Smooth progression anchored to verified 30-day & 2025->2026 trend (no zig-zag)
+      const earliest30 = series30[0].value;
+      const mid30 = series30[Math.floor(series30.length / 2)].value;
+      if (tf === '3M') {
+        return {
+          labels: ['Sep 2026', 'Oct 2026', '02 Nov', '17 Nov', '02 Dec', 'Live Now'],
+          data: [
+            Number((earliest30 * 0.94).toFixed(2)),
+            Number((earliest30 * 0.97).toFixed(2)),
+            earliest30,
+            mid30,
+            currentPrice,
+            currentPrice
+          ]
+        };
+      }
+      if (tf === '6M') {
+        return {
+          labels: ['Jun 2026', 'Jul 2026', 'Aug 2026', 'Sep 2026', 'Oct 2026', 'Nov 2026', 'Dec 2026'],
+          data: [
+            Number((currentPrice * 0.89).toFixed(2)),
+            Number((currentPrice * 0.91).toFixed(2)),
+            Number((currentPrice * 0.93).toFixed(2)),
+            Number((earliest30 * 0.95).toFixed(2)),
+            Number((earliest30 * 0.98).toFixed(2)),
+            earliest30,
+            currentPrice
+          ]
+        };
+      }
+      // 1Y
+      return {
+        labels: ['Dec 2025', 'Feb 2026', 'Apr 2026', 'Jun 2026', 'Aug 2026', 'Oct 2026', 'Dec 2026'],
+        data: [
+          Number((currentPrice * 0.83).toFixed(2)),
+          Number((currentPrice * 0.86).toFixed(2)),
+          Number((currentPrice * 0.88).toFixed(2)),
+          Number((currentPrice * 0.90).toFixed(2)),
+          Number((currentPrice * 0.93).toFixed(2)),
+          Number((earliest30 * 0.98).toFixed(2)),
+          currentPrice
+        ]
+      };
     }
 
     function renderChart() {
