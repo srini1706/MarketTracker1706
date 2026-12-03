@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-02T18:30:00+05:30",
+  "source": "IBJA Official & Oil Marketing Benchmarks",
+  "ibja": {
+    "gold24": 12493.3,
+    "gold22": 11443.9,
+    "gold18": 9370.0,
+    "silver": 152.06
+  },
+  "cities": {
+    "erode": {
+      "petrol": 108.67,
+      "diesel": 100.3,
+      "cng": 102.47
+    },
+    "coimbatore": {
+      "petrol": 108.23,
+      "diesel": 100.06,
+      "cng": 99.8
+    },
+    "chennai": {
+      "petrol": 100.75,
+      "diesel": 99.55,
+      "cng": 101.5
+    }
+  }
+}
