@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-15T19:51:00.745Z",
+  "updatedAt": "2026-12-16T06:31:03.705Z",
   "source": "IBJA Official & Oil Marketing Benchmarks",
   "ibja": {
-    "gold24": 12617.8,
-    "gold22": 11557.9,
-    "gold18": 9463.4,
-    "silver": 150
+    "gold24": 12595.6,
+    "gold22": 11537.6,
+    "gold18": 9446.7,
+    "silver": 148
   },
   "cities": {
     "erode": {
